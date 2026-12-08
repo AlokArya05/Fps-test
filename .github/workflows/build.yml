@@ -20,11 +20,13 @@ jobs:
           distribution: 'temurin'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          sdk-version: '34'
-          build-tools-version: '34.0.0'
-          platform-version: 'android-34'
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          sdkmanager --version
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          echo "Android SDK setup complete"
 
       - name: Setup Gradle & Build Debug APK
         uses: gradle/actions/setup-gradle@v3
